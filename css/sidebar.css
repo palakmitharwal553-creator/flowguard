@@ -1,0 +1,6 @@
+/* sidebar.css: glass sidebar and navigation */
+.sidebar{background:rgba(255,255,255,.04);border-right:1px solid var(--border);backdrop-filter:blur(12px);padding:1rem;display:flex;flex-direction:column;gap:.3rem}
+.sidebar h1{font-size:1.3rem;margin-bottom:1rem;background:linear-gradient(90deg,#22d3ee,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sidebar button{background:none;border:0;color:var(--muted);text-align:left;padding:.7rem .9rem;border-radius:12px;cursor:pointer;font-size:.95rem;transition:.2s}
+.sidebar button:hover{background:rgba(255,255,255,.07);color:var(--text)}
+.sidebar button.active{background:linear-gradient(90deg,rgba(34,211,238,.25),rgba(129,140,248,.2));color:#fff;box-shadow:inset 3px 0 0 var(--primary)}

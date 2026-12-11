@@ -1,0 +1,14 @@
+/* components.css: buttons, quick-add, tables, bars */
+.btn{background:linear-gradient(90deg,#22d3ee,#6366f1);color:#04202b;font-weight:600;border:0;padding:.6rem 1.1rem;border-radius:10px;cursor:pointer}
+.btn.alt{background:rgba(255,255,255,.1);color:var(--text)}.btn.danger{background:var(--crit)}
+.quick{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+.quick button{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:.2s}
+.quick button:hover{background:rgba(34,211,238,.2);border-color:var(--primary)}
+.alert button,td button{background:none;color:var(--text);border:1px solid var(--border);border-radius:8px;cursor:pointer;padding:.2rem .5rem}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--border);font-size:.9rem}
+th{color:var(--muted);font-weight:600}
+.bar{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:.5rem;margin:.4rem 0}
+.bar i{display:block;height:12px;background:linear-gradient(90deg,#22d3ee,#6366f1);border-radius:6px}
+.bar b{text-align:right;font-size:.85rem}

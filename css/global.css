@@ -1,0 +1,8 @@
+/* global.css: aqua dark theme tokens, reset, base styles */
+:root{--bg:#070d1a;--card:rgba(255,255,255,.05);--text:#e6f1ff;--muted:#8da2c0;--primary:#22d3ee;--border:rgba(255,255,255,.1);--warn:#fbbf24;--crit:#fb7185;--info:#38bdf8;--radius:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);line-height:1.5;background:radial-gradient(circle at 15% 0,#0e2a4a,transparent 45%),radial-gradient(circle at 90% 90%,#0b3b4a,transparent 40%),var(--bg);background-attachment:fixed}
+h2{margin-bottom:1rem;font-weight:700;letter-spacing:-.3px}h3{font-size:1rem}
+.muted{color:var(--muted);font-size:.9rem;margin:.4rem 0}
+input,select{background:rgba(255,255,255,.07);color:var(--text)}
+option{color:#000}

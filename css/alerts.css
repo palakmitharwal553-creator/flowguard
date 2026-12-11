@@ -1,0 +1,13 @@
+/* alerts.css: alerts and toasts for dark theme */
+.alert{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.7rem .9rem;border-radius:12px;margin-bottom:.5rem;border-left:4px solid var(--info);background:rgba(56,189,248,.12)}
+.alert.warning{border-color:var(--warn);background:rgba(251,191,36,.12)}
+.alert.critical{border-color:var(--crit);background:rgba(251,113,133,.14)}
+#toasts{position:fixed;top:1rem;right:1rem;z-index:10;display:flex;flex-direction:column;gap:.5rem;max-width:320px}
+.toast{padding:.7rem 1rem;border-radius:12px;color:#04202b;font-weight:600;background:var(--info);box-shadow:0 6px 20px #0006}
+.toast.warning{background:var(--warn)}.toast.critical{background:var(--crit)}
+
+.statusbar{position:sticky;top:0;z-index:5;padding:.8rem 1rem;border-radius:12px;margin-bottom:1rem;font-weight:600;border:1px solid var(--border);backdrop-filter:blur(10px)}
+.statusbar.ok{background:rgba(34,211,238,.15)}
+.statusbar.warn{background:rgba(251,191,36,.25);border-color:var(--warn)}
+.statusbar.crit{background:rgba(251,113,133,.3);border-color:var(--crit);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(251,113,133,.25)}}

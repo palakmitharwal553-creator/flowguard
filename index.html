@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowGuard – Intelligent Water Waste Analyzer</title>
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/alerts.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <h1>💧 FlowGuard</h1>
+    <button data-sec="dashboard" class="active">🏠 Dashboard</button>
+    <button data-sec="analyzer">📝 Usage Analyzer</button>
+    <button data-sec="detector">🔍 Waste Detector</button>
+    <button data-sec="simulator">🧪 What-if Simulator</button>
+    <button data-sec="reports">📊 Reports &amp; History</button>
+    <button data-sec="settings">⚙️ Settings</button>
+  </nav>
+  <main>
+    <div id="toasts"></div>
+    <div id="statusBar" class="statusbar"></div>
+
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="hero">
+        <div class="ring" id="ring"><div><b id="ringVal">0%</b><small>of daily limit</small></div></div>
+        <div class="heroinfo"><small>FlowScore</small><h3 id="score">--</h3><p id="tip" class="muted"></p></div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="panel">
+        <div class="row"><h3>Consumption trend</h3>
+          <select id="period"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+        <div class="chartbox"><canvas id="trendChart"></canvas></div>
+      </div>
+      <div class="two">
+        <div class="panel"><h3>Last 7 days by category</h3><div class="chartbox"><canvas id="catChart"></canvas></div></div>
+        <div class="panel"><h3>Recent alerts</h3><div id="alertList"></div></div>
+      </div>
+    </section>
+
+    <section id="analyzer">
+      <h2>Usage Analyzer</h2>
+      <div class="panel"><h3>Quick add (today)</h3>
+        <div id="quick" class="quick">
+          <button data-cat="shower" data-qty="10">🚿 Shower 10 min</button>
+          <button data-cat="tap" data-qty="5">🚰 Tap 5 min</button>
+          <button data-cat="toilet" data-qty="1">🚽 Flush</button>
+          <button data-cat="laundry" data-qty="1">🧺 Laundry load</button>
+          <button data-cat="dishes" data-qty="1">🍽️ Dishes load</button>
+          <button data-cat="garden" data-qty="15">🌱 Garden 15 min</button>
+        </div>
+      </div>
+      <div class="panel">
+        <form id="usageForm" class="form">
+          <label>Activity <select id="cat"></select></label>
+          <label>Quantity <input id="qty" type="number" min="1" step="any" required></label>
+          <label>Date <input id="date" type="date" required></label>
+          <button class="btn" type="submit">Add usage</button>
+          <button class="btn alt" type="button" id="simBtn">Generate 14 days of simulated data</button>
+        </form>
+        <p class="error" id="usageErr"></p>
+      </div>
+      <div class="panel"><h3>Today's breakdown</h3><div id="breakdown"></div></div>
+    </section>
+
+    <section id="detector">
+      <h2>Waste Detector</h2>
+      <p class="muted">Rule checks on your last 7 days of data: daily limit, per-person limit, sudden spike, category dominance.</p>
+      <div id="findings"></div>
+    </section>
+
+    <section id="simulator">
+      <h2>What-if Simulator</h2>
+      <p class="muted">Reduce each activity and see the estimated savings based on your last 7 days. Nothing is saved.</p>
+      <div class="panel"><div id="sliders" class="sliders"></div></div>
+      <div id="simOut"></div>
+    </section>
+
+    <section id="reports">
+      <h2>Reports &amp; History</h2>
+      <div class="panel">
+        <div class="form">
+          <label>From <input type="date" id="from"></label>
+          <label>To <input type="date" id="to"></label>
+          <button class="btn danger" id="clearBtn" type="button">Clear all history</button>
+        </div>
+        <p id="summary" class="muted"></p>
+        <div class="tablewrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Quantity</th><th>Water</th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2>Settings</h2>
+      <form id="settingsForm" class="panel form">
+        <label>Daily limit (L) <input id="s_dailyLimit" type="number" step="any"></label>
+        <label>Per-person limit (L/day) <input id="s_perPerson" type="number" step="any"></label>
+        <label>Household size <input id="s_household" type="number" min="1"></label>
+        <label>Spike factor (× average) <input id="s_spike" type="number" step="0.1"></label>
+        <label>Category dominance (%) <input id="s_dominance" type="number"></label>
+        <button class="btn" type="submit">Save</button>
+        <button class="btn alt" type="button" id="resetSettings">Reset defaults</button>
+        <p id="settingsMsg" class="muted"></p>
+      </form>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/utils/utils.js"></script>
+<script src="js/utils/validators.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/modules/calculator.js"></script>
+<script src="js/modules/analyzer.js"></script>
+<script src="js/modules/detector.js"></script>
+<script src="js/modules/alerts.js"></script>
+<script src="js/modules/simulator.js"></script>
+<script src="js/modules/analytics.js"></script>
+<script src="js/modules/reports.js"></script>
+<script src="js/modules/settings.js"></script>
+<script src="js/modules/dashboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

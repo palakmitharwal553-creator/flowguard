@@ -1,0 +1,12 @@
+/* responsive.css: tablet and mobile layouts */
+@media (max-width:768px){
+ .app{grid-template-columns:1fr}
+ .sidebar{flex-direction:row;overflow-x:auto;padding:.6rem}
+ .sidebar h1{display:none}
+ .sidebar button{white-space:nowrap}
+ main{padding:1rem}
+ .hero{flex-direction:column;text-align:center}
+ .two{grid-template-columns:1fr}
+ input,select{min-width:0;width:100%}
+ .form>*{flex:1 1 100%}
+}

@@ -1,0 +1,11 @@
+/* dashboard.css: hero gauge and summary cards */
+.hero{display:flex;align-items:center;gap:2rem;padding:1.5rem;margin-bottom:1rem;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(99,102,241,.12))}
+.ring{--p:0;--c:#22d3ee;width:150px;height:150px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.08) 0);transition:.6s}
+.ring::before{content:'';position:absolute;inset:14px;border-radius:50%;background:#0a1628}
+.ring div{position:relative;text-align:center}
+.ring b{font-size:1.8rem;display:block}
+.ring small,.heroinfo small,.card small{color:var(--muted)}
+.heroinfo h3{font-size:2.6rem;line-height:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.card h3{font-size:1.4rem;margin-top:.2rem}
